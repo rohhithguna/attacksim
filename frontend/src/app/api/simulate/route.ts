@@ -41,7 +41,7 @@ function runPython(scriptPath: string, cwd: string, payload: object): Promise<st
   return new Promise<string>((resolve, reject) => {
     const fs = require("fs");
     // Fallback chain: venv python → system python3 → system python
-    const venvPython = path.join(cwd, "..", ".venv", "bin", "python3");
+    const venvPython = path.join(cwd, ".venv", "bin", "python3");
     let command: string;
     if (process.platform === "win32") {
       command = "python";
